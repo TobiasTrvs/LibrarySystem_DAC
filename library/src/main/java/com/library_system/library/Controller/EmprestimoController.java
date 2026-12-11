@@ -1,5 +1,4 @@
 package com.library_system.library.Controller;
-
 import java.util.List;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.library_system.library.Service.EmprestimoService;
 import com.library_system.library.dto.emprestimo.EmprestimoRequestDTO;
+import com.library_system.library.dto.emprestimo.EmprestimoResponseDTO;
 import com.library_system.library.entity.Emprestimo;
 
 import jakarta.validation.Valid;
@@ -26,7 +26,7 @@ public class EmprestimoController {
     }
 
     @PostMapping
-    public Emprestimo realizarEmprestimo( @Valid @RequestBody EmprestimoRequestDTO dto) {
+    public EmprestimoResponseDTO realizarEmprestimo( @Valid @RequestBody EmprestimoRequestDTO dto) {
         return service.realizarEmprestimo(dto);
     }
 

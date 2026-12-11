@@ -1,4 +1,5 @@
 package com.library_system.library.security;
+import java.util.Arrays;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -7,6 +8,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 @EnableWebSecurity
@@ -16,6 +20,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
             .csrf(csrf -> csrf.disable()) // Desabilita proteção contra CSRF para APIs REST
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // API sem guardar estado no servidor
             .authorizeHttpRequests(authorize -> authorize
 
@@ -25,11 +30,30 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/exemplares").permitAll()
                 .requestMatchers(HttpMethod.POST, "/emprestimos").permitAll()
 
+                .requestMatchers(HttpMethod.GET, "/usuarios").permitAll()   // Permite listar usuários
+                .requestMatchers(HttpMethod.GET, "/livros").permitAll()     // Permite listar livros
+                .requestMatchers(HttpMethod.GET, "/emprestimos").permitAll() // Permite ver empréstimos
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
+
                 // Libera também a rota de fazer login que você tem no seu AuthController
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 // Qualquer outra requisição vai exigir que o usuário esteja logado
                 .anyRequest().authenticated()
             )
             .build();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173")); // Seu front-end
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Cache-Control"));
+        configuration.setAllowCredentials(true);
+        
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
     }
 }

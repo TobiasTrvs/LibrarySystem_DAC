@@ -18,7 +18,7 @@ public class UsuarioRequestDTO {
     @Email(message = "Email inválido")
     private String email;
 
-    @Size(max = 6, message = "Senha deve ter no mínimo 6 caracteres")
+    @Size(min = 6, message = "Senha deve ter no mínimo 6 caracteres")
     @NotBlank
     private String senha;
 

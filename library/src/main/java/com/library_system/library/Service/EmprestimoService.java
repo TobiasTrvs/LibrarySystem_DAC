@@ -17,7 +17,6 @@ import com.library_system.library.dto.penalidade.PenalidadeRequestDTO;
 import com.library_system.library.entity.Usuario;
 import com.library_system.library.mapper.EmprestimoMapper;
 import com.library_system.library.mapper.ItemEmprestimoMapper;
-
 import jakarta.transaction.Transactional;
 import com.library_system.library.entity.Emprestimo;
 import com.library_system.library.entity.Exemplar;
@@ -52,11 +51,7 @@ public class EmprestimoService {
     // terminar o método de aplicar penalidade e validar empréstimo para depois concluir esse método
     public EmprestimoResponseDTO realizarEmprestimo(EmprestimoRequestDTO dto) {
         Usuario usuario = usuarioRepository.findById(dto.getUsuarioID()).orElseThrow(() ->new RuntimeException("Usuário não encontrado"));
-         // corrigir o parâmetrro passado para exemplar ID configurando o emprestimo requestDTO
-        // Emprestimo emprestimo = new Emprestimo();
-        // emprestimo.setDataEmprestimo(LocalDate.now());
-        // emprestimo.setStatus(StatusEmprestimo.ATIVO);
-        // emprestimo.setDataPrevistaDevolucao(LocalDate.now().plusDays(7));
+
         Emprestimo emprestimo = EmprestimoMapper.toEntity(usuario);
         Emprestimo emprestimoSalvo = repository.save(emprestimo);
         ItemEmprestimo item = ItemEmprestimoMapper.toEntity(emprestimoSalvo, exemplar);
