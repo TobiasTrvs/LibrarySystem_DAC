@@ -19,26 +19,26 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
-            .csrf(csrf -> csrf.disable()) // Desabilita proteção contra CSRF para APIs REST
+            .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // API sem guardar estado no servidor
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) 
             .authorizeHttpRequests(authorize -> authorize
 
-                // Aqui você diz: "Para criar usuários (POST /usuarios), permita todos (permitAll)"
+                
                 .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
                 .requestMatchers(HttpMethod.POST, "/livros").permitAll()
                 .requestMatchers(HttpMethod.POST, "/exemplares").permitAll()
                 .requestMatchers(HttpMethod.POST, "/emprestimos").permitAll()
 
-                .requestMatchers(HttpMethod.GET, "/usuarios").permitAll()   // Permite listar usuários
-                .requestMatchers(HttpMethod.GET, "/livros").permitAll()     // Permite listar livros
-                .requestMatchers(HttpMethod.GET, "/emprestimos").permitAll() // Permite ver empréstimos
+                .requestMatchers(HttpMethod.GET, "/usuarios").permitAll()   
+                .requestMatchers(HttpMethod.GET, "/livros").permitAll()     
+                .requestMatchers(HttpMethod.GET, "/emprestimos").permitAll() 
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
 
-                // Libera também a rota de fazer login que você tem no seu AuthController
+               
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                // Qualquer outra requisição vai exigir que o usuário esteja logado
+               
                 .anyRequest().authenticated()
             )
             .build();
@@ -47,7 +47,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173")); // Seu front-end
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173")); 
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Cache-Control"));
         configuration.setAllowCredentials(true);

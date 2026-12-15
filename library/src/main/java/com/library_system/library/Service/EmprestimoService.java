@@ -47,15 +47,13 @@ public class EmprestimoService {
     }
 
 
-    // realizar empréstimo
-    // terminar o método de aplicar penalidade e validar empréstimo para depois concluir esse método
+    
     public EmprestimoResponseDTO realizarEmprestimo(EmprestimoRequestDTO dto) {
         Usuario usuario = usuarioRepository.findById(dto.getUsuarioID()).orElseThrow(() ->new RuntimeException("Usuário não encontrado"));
 
         Emprestimo emprestimo = EmprestimoMapper.toEntity(usuario);
         Emprestimo emprestimoSalvo = repository.save(emprestimo);
         ItemEmprestimo item = ItemEmprestimoMapper.toEntity(emprestimoSalvo, exemplar);
-        // itemEmprestimoRepository.save(item);
         exemplar.setStatus(StatusExemplar.EMPRESTADO);
         exemplarRepository.save(exemplar);
 
@@ -63,7 +61,6 @@ public class EmprestimoService {
         return EmprestimoMapper.toResponseDTO(emprestimoSalvo);
     }
 
-    //listar empréstimos
     public List<Emprestimo> listarEmprestimos() {
         return repository.findAll();
     }
@@ -74,8 +71,7 @@ public class EmprestimoService {
                 .orElseThrow(() -> new RuntimeException("Esse empréstimo não existe"));
     }
 
-    // registrar devolução
-    // fazer verificação de atraso e aplicar penalidade (caso realmente haja atraso)
+   
     public Emprestimo registrarDevolucao(EmprestimoRequestDTO dto) {
         if (verificarAtraso(dto.getDataDevolucao(), dto.getDataPrevistaDevolucao())){
             PenalidadeRequestDTO penalidadeDTO  = new PenalidadeRequestDTO();
@@ -92,7 +88,7 @@ public class EmprestimoService {
     
 
 
-    // validar empréstimo (lembrar de verificar se o usuário atingiu o limite de empéstimo, logo após verificar se o mesmo possui penalidade ativa)
+    
     public void validarEmprestimo(long usuarioID,long livroID){
         usuarioRepository.findById(usuarioID).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
         exemplarRepository.findByLivroIdAndStatus(livroID, StatusExemplar.DISPONIVEL);
@@ -101,24 +97,12 @@ public class EmprestimoService {
         } 
     }
 
-    //deletar empréstimo
     @Transactional
     public void deletarEmprestimo(long id){
         repository.deleteById(id);
         }
         
-        // esse métodos vai buscar todos os exemplares com o id passado no findbyID;(só pra testes mesmo, não serve pra nada por enquanto)
-        // Livro livro = livroRepository.findById(1L).get();
-        // List <Exemplar> todosOsExemplares = livro.getExemplares();
-
-
-        //  por enquanto, esse método busca apenas os exemplares através do ID, mas não apenas os exemplares com status disponivel
-        // public List<Exemplar> buscarExemplares(long livroID){
-        //     Livro livro = livroRepository.findById(livroID).orElseThrow(() -> new RuntimeException("exemplar não encontrado"));
-        //     return livro.getExemplares();
-        // }
-
-    // verficar se houve atraso na devolução
+        
     public boolean verificarAtraso(LocalDate dataDevolucao, LocalDate dataPrevista){
         return dataDevolucao.isAfter(dataPrevista); 
     }

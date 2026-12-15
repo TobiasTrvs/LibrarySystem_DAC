@@ -31,7 +31,7 @@ public class AuthController {
                     .body(Map.of("message", "Email e senha são obrigatórios."));
         }
 
-        // Busca o usuário na lista ou no repository/service
+       
         Usuario usuario = usuarioService.ListarUsuario().stream()
                 .filter(u -> u.getEmail() != null && u.getEmail().equalsIgnoreCase(email.trim()))
                 .findFirst()
